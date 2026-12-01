@@ -10,6 +10,9 @@ LINE = "Sorry, but the cup was on the edge of the desk, the keyboard was warm, a
 
 
 def main():
+    # Enforce the competition's 1-200 char gate before writing, so an
+    # accidental edit to LINE can never ship an invalid entry.
+    assert 1 <= len(LINE) <= 200, "gate: entry must be 1-200 chars"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
